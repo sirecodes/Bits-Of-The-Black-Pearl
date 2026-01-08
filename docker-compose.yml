@@ -1,0 +1,34 @@
+services:
+  ctfd:
+    image: ctfd/ctfd:latest
+    ports:
+      - "8000:8000"
+    environment:
+      UPLOAD_FOLDER: /var/uploads
+      DATABASE_URL: mysql+pymysql://ctfd:ctfd@db/ctfd
+      REDIS_URL: redis://redis:6379
+      WORKERS: 1
+    volumes:
+      - ./uploads:/var/uploads
+      - ./themes/PiratesTheme:/opt/CTFd/CTFd/themes/PiratesTheme
+    depends_on:
+      - db
+      - redis
+    restart: always
+
+  db:
+    image: mariadb:10.6
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_USER: ctfd
+      MYSQL_PASSWORD: ctfd
+      MYSQL_DATABASE: ctfd
+    volumes:
+      - ./db:/var/lib/mysql
+    restart: always
+
+  redis:
+    image: redis:6.2
+    volumes:
+      - ./redis:/data
+    restart: always

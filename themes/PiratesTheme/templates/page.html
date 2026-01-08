@@ -1,0 +1,675 @@
+{% extends "base.html" %} 
+{% block content %} 
+
+<!-- Video Intro Overlay -->
+<div id="video-intro" class="video-intro-overlay">
+  <video id="intro-video" controls autoplay muted playsinline preload="auto">
+    <source src="{{ url_for('views.themes', path='img/vid.mp4') }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <button id="skip-btn" class="skip-button">Skip Intro</button>
+</div>
+
+<!-- Main Content (Initially Hidden) -->
+<div id="main-content" class="container" style="display: none;">
+  <!-- Main Content Area -->
+  <div class="front-page-container">
+    <div class="pirate-emblem">
+      <img src="{{ url_for('views.themes', path='img/pirates.png') }}" alt="Black Pearl Emblem" />
+    </div>
+    
+    <h1 class="display-4">BITS OF THE BLACK PEARL</h1>
+    
+    <div class="separator">
+      <span class="separator-ornament"> ⚔</span>
+      <span class="separator-line"></span>
+      <span class="separator-ornament"> ⚔</span>
+    </div>
+    
+    <div class="quest-description">
+      <p class="front-page-subtitle">
+        Navigate treacherous challenges, decipher cryptic clues, and claim your place among the legendary pirates of the digital seas.
+      </p>
+    </div>
+    
+    <a href="/challenges" target="_blank" rel="noopener noreferrer" class="begin btn btn-primary btn-lg">
+      <span class="btn-icon">⚓</span>
+      Begin Your Quest!
+      <span class="btn-icon">⚓</span>
+    </a>
+    
+    <div class="warning-banner">
+      <span class="warning-icon">☠</span>
+      <span class="warning-text">Beware: Only the cunning shall prevail</span>
+      <span class="warning-icon">☠</span>
+    </div>
+  </div>
+
+  <div class="logo-header">
+    <div class="logo-container logo-left">
+      <div class="logo-label">Organized by</div>
+      <img src="{{ url_for('views.themes', path='img/teknofest-logo.png') }}" alt="TeknoFest" class="header-logo" />
+    </div>
+    
+    <div class="logo-container logo-right">
+      <div class="logo-label">Created by</div>
+      <img src="{{ url_for('views.themes', path='img/wl_wj-logo.png') }}" alt="WL&WJ" class="header-logo" />
+    </div>
+  </div>
+
+  <!-- Developer Credits Footer -->
+  <div class="dev-credit">
+    <div class="credit-divider"></div>
+    <p class="credit-text">
+      <span class="heart"> ♦ </span>Crafted by the crew of<span class="heart"> ♦ </span>
+    </p>
+    <div class="dev-names">
+      <a href="https://github.com/dev-sire" target="_blank">AMAN SHAHID</a>
+      <span class="divider-dot">◆</span>
+      <a href="https://github.com/AlWasay125" target="_blank">ABDUL WASAY KHAN</a>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Logo Header Styles */
+.logo-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 50px;
+  max-width: 900px;
+  margin: 0 auto 30px;
+}
+
+/* Shared container */
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+
+  /* Key fix */
+  min-height: 160px; /* same vertical reference for both */
+  opacity: 0;
+  animation: fadeInDown 1s ease-out forwards;
+}
+
+/* Push containers outward */
+.logo-left {
+  /* justify-self: start; */
+  animation-delay: 1s;
+}
+
+.logo-right {
+  /* justify-self: end; */
+  animation-delay: 1.2s;
+}
+
+/* Normalize logo visual area */
+.header-logo {
+  max-height: 150px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Labels now align perfectly */
+.logo-label {
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  margin-top: auto; /* 🔥 forces labels to same vertical line */
+}
+
+.header-logo {
+  max-width: 180px;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.header-logo:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 6px 12px rgba(185, 162, 125, 0.4));
+}
+
+/* Main Container Styles */
+.front-page-container {
+  text-align: center;
+  padding: 90px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pirate-emblem {
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeInScale 1s ease-out 0.6s forwards;
+}
+
+.pirate-emblem img {
+  width: 280px;
+  height: auto;
+  filter: drop-shadow(0 0 20px rgba(185, 162, 125, 0.3));
+}
+
+.display-4 {
+  font-size: 4rem;
+  font-weight: 900;
+  color: #e7a60e;
+  margin-bottom: 50px;
+  letter-spacing: 3px;
+  opacity: 0;
+  animation: fadeInUp 1s ease-out 0.8s forwards, 
+             pirateGlow 3s ease-in-out 1.8s infinite,
+             pirateFloat 4s ease-in-out 1.8s infinite;
+  text-shadow: 
+    0 0 10px rgba(185, 162, 125, 0.5),
+    0 0 20px rgba(164, 22, 26, 0.3),
+    2px 2px 4px rgba(0, 0, 0, 0.8);
+  position: relative;
+  background: linear-gradient(
+    45deg,
+    #f1efea 0%,
+    #b9a27d 25%,
+    #8b7355 50%,
+    #b9a27d 75%,
+    #f1efea 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: fadeInUp 1s ease-out 0.8s forwards,
+             pirateShimmer 3s linear 1.8s infinite,
+             pirateGlow 4s ease-in-out 2s infinite,
+             pirateFloat 3s ease-in-out 1.5s infinite;
+  filter: drop-shadow(0 0 10px rgba(226, 148, 21, 0.4))
+          drop-shadow(0 0 20px rgba(164, 22, 26, 0.2))
+          drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.8));
+}
+
+.lead {
+  font-size: 1.4rem;
+  color: #b9a27d;
+  font-weight: 600;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+  opacity: 0;
+  animation: fadeInUp 1s ease-out 1.4s forwards;
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 30px auto;
+  max-width: 450px;
+
+  opacity: 0;
+  animation: fadeIn 1s ease-out 1.6s forwards;
+}
+
+/* Ornament container */
+.separator-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;   /* reserves space */
+  height: 32px;
+
+  font-size: 20px;
+  color: var(--bs-primary);
+
+  background: radial-gradient(
+    circle,
+    rgba(var(--bs-primary-rgb), 0.18),
+    transparent 70%
+  );
+
+  flex-shrink: 0; /* prevents line overlap */
+}
+
+/* Line */
+.separator-line {
+  flex: 1;
+  height: 2px;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(var(--bs-primary-rgb), 0.9) 20%,
+    rgba(var(--bs-primary-rgb), 0.9) 80%,
+    transparent
+  );
+
+  position: relative;
+}
+
+/* Optional texture break */
+.separator-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to right,
+    transparent,
+    transparent 8px,
+    rgba(0, 0, 0, 0.25) 9px
+  );
+  pointer-events: none;
+}
+
+/* Quest Description */
+.quest-description {
+  margin: 40px auto;
+  max-width: 700px;
+  opacity: 0;
+  animation: fadeInUp 1s ease-out 1.8s forwards;
+}
+
+.front-page-details {
+  font-size: 1.6rem;
+  color: #f1efea;
+  font-weight: 700;
+  font-style: italic;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.front-page-subtitle {
+  font-size: 1.8rem;
+  color: #e7a60e;
+  line-height: 1.3;
+  margin-bottom: 0;
+}
+
+/* Begin Button */
+.begin {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 30px;
+  margin-top: 40px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background-color: #e7a60e;
+  border: 3px solid #b9a27d;
+  color: #000;
+  border-radius: 8px;
+  box-shadow: 
+    0 4px 15px rgba(164, 22, 26, 0.4),
+    0 0 20px rgba(185, 162, 125, 0.2);
+  transition: all 0.3s ease;
+  opacity: 0;
+  animation: fadeInScale 1s ease-out 2s forwards;
+}
+
+.begin:hover {
+  transform: translateY(-3px) scale(1.05);
+  background-color: #000;
+  color: #e7a60e;
+  border-color: #f1efea;
+}
+
+.btn-icon {
+  font-size: 1.5rem;
+}
+
+/* Warning Banner */
+.warning-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 50px;
+  padding: 15px 30px;
+  background: rgba(164, 22, 26, 0.15);
+  border: 1px solid rgba(185, 162, 125, 0.3);
+  border-radius: 5px;
+  opacity: 0;
+  animation: fadeIn 1s ease-out 2.2s forwards;
+}
+
+.warning-icon {
+  font-size: 20px;
+  color: #fff;
+}
+
+.warning-text {
+  font-size: 15px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+/* Developer Credits */
+.dev-credit {
+  text-align: center;
+  margin-top: 60px;
+  padding: 30px 20px 40px;
+  opacity: 0;
+  animation: fadeInUp 1s ease-out 2.4s forwards;
+}
+
+.credit-divider {
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #b9a27d,
+    transparent
+  );
+  margin: 0 auto 20px;
+}
+
+.credit-text {
+  font-size: 1.5rem;
+  color: #fff;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.heart {
+  color: #a4161a;
+  font-size: 16px;
+}
+
+.dev-names {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.dev-names a {
+  color: #fff;   
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.dev-names a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 50%;
+  background: #f1efea;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.dev-names a:hover {
+  color: #f1efea;               
+  text-shadow: 0 0 8px rgba(164, 22, 26, 0.6);
+}
+
+.dev-names a:hover::after {
+  width: 100%;
+}
+
+.divider-dot {
+  color: #b9a27d;
+  font-size: 10px;
+}
+
+/* Video Intro Styles */
+.video-intro-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#intro-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.skip-button {
+  position: absolute;
+  bottom: 100px;
+  left: 50px;
+  padding: 12px 30px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.skip-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: #fff;
+  transform: scale(1.05);
+}
+
+/* Animations */
+.fade-out {
+  animation: fadeOut 0.8s ease-out forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pirateShimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes pirateGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(247, 175, 59, 0.4))
+            drop-shadow(0 0 20px rgba(164, 22, 26, 0.2))
+            drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.8));
+  }
+  50% {
+    filter: drop-shadow(0 0 25px rgba(233, 145, 4, 0.8))
+            drop-shadow(0 0 40px rgba(164, 22, 26, 0.5))
+            drop-shadow(0 0 15px rgba(255, 215, 0, 0.3))
+            drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.8));
+  }
+}
+
+@keyframes pirateFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .logo-header {
+    padding: 20px 20px 0;
+  }
+  
+  .header-logo {
+    max-width: 120px;
+  }
+  
+  .display-4 {
+    font-size: 2.2rem;
+  }
+  
+  .pirate-emblem img {
+    width: 200px;
+  }
+  
+  .begin {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+  }
+  
+  .front-page-details {
+    font-size: 1.3rem;
+  }
+  
+  .front-page-subtitle {
+    font-size: 0.95rem;
+  }
+  
+  .skip-button {
+    bottom: 30px;
+    left: 20px;
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const videoIntro = document.getElementById('video-intro');
+  const introVideo = document.getElementById('intro-video');
+  const skipBtn = document.getElementById('skip-btn');
+  const mainContent = document.getElementById('main-content');
+  const hasViewedIntro = sessionStorage.getItem('hasViewedIntro');
+  
+  if (hasViewedIntro === 'true') {
+    videoIntro.style.display = 'none';
+    mainContent.style.display = 'block';
+    return;
+  }
+  
+  function endIntro() {
+    introVideo.pause();
+    introVideo.currentTime = 0;
+    introVideo.muted = true;
+    
+    sessionStorage.setItem('hasViewedIntro', 'true');
+    
+    videoIntro.classList.add('fade-out');
+    setTimeout(() => {
+      videoIntro.style.display = 'none';
+      mainContent.style.display = 'block';
+      mainContent.classList.add('fade-in');
+    }, 800);
+  }
+
+  function forcePlay() {
+    introVideo.muted = false;
+    let playPromise = introVideo.play();
+    
+    if (playPromise !== undefined) {
+      playPromise.then(() => {
+        console.log('Video playing with sound');
+      }).catch(error => {
+        console.log('Unmuted autoplay blocked, trying muted');
+        introVideo.muted = true;
+        introVideo.play().catch(e => {
+          console.error('Autoplay completely blocked:', e);
+        });
+      });
+    }
+  }
+  forcePlay();
+
+  setTimeout(forcePlay, 100);
+  
+  introVideo.addEventListener('loadeddata', function() {
+    if (introVideo.paused) {
+      forcePlay();
+    }
+  });
+
+  skipBtn.addEventListener('click', endIntro);
+
+  introVideo.addEventListener('ended', endIntro);
+
+  introVideo.addEventListener('error', function() {
+    console.error('Video failed to load');
+    setTimeout(endIntro, 3000);
+  });
+});
+</script>
+
+{% endblock %} 
+
+{% block scripts %}
+{{ Assets.js("assets/js/page.js") }} 
+{% endblock %}
